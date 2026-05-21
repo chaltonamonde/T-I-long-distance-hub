@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Connection Hub</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Load Lottie Web -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div id="celebration-layer" aria-hidden="true"></div>
+
+    <div id="login-overlay" class="login-overlay">
+        <form id="login-card" class="login-card">
+            <div class="sparkle-row" aria-hidden="true">✦ ♥ ✧</div>
+            <h1>Join Just Us</h1>
+            <p>Pick your profile and use the same room code on both devices.</p>
+            <label for="profile-select">Profile</label>
+            <select id="profile-select" required>
+                <option value="his">His</option>
+                <option value="hers">Her</option>
+            </select>
+            <label for="room-code-input">Room Code</label>
+            <input id="room-code-input" type="text" value="just-us" maxlength="32" autocomplete="off">
+            <button type="submit">Enter Hub</button>
+            <small id="sync-helper-text">Firebase not configured yet: local mode will still work on this device.</small>
+        </form>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>💕💕💕💕💕💕 Just Us💕💕💕💕💕💕</h2>
+            </div>
+            <div class="sync-panel">
+                <span id="profile-badge">Not signed in</span>
+                <span id="sync-status">Local mode</span>
+                <button id="switch-profile-btn" class="secondary-btn" type="button">Switch</button>
+            </div>
+            <div class="theme-panel" aria-label="Color theme controls">
+                <label for="theme-select">Theme</label>
+                <div class="theme-controls">
+                    <select id="theme-select">
+                        <option value="pastel">Pastel</option>
+                        <option value="neon">Neon</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="mint">Mint</option>
+                    </select>
+                    <button id="cycle-theme-btn" class="icon-btn" type="button" title="Cycle theme">⟳</button>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="home-section">Home</li>
+                <li data-target="gallery-section">Gallery</li>
+                <li data-target="schedule-section">Schedule</li>
+                <li data-target="games-section">Games</li>
+                <li data-target="notes-section">Notes</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Home Section -->
+            <section id="home-section" class="section active">
+                <div class="glass-card home-card">
+                    <div class="sparkle-row" aria-hidden="true">✦ ♥ ✧ ★ ✦</div>
+                    <h1 class="greeting">Welcome Back, T$C ✨</h1>
+                    <p class="subtitle">Distance means so little when someone means so much.</p>
+                    <div id="lottie-heart" class="lottie-container"></div>
+                    <div class="daily-surprise">
+                        <span class="surprise-label">Today's surprise</span>
+                        <p id="daily-message"></p>
+                        <button id="open-gift-btn" type="button">Open Gift</button>
+                    </div>
+                    <div class="avatar-row">
+                        <div class="profile-avatar his-avatar"><span>H</span><strong>His</strong></div>
+                        <div class="profile-avatar together-avatar"><span>∞</span><strong>Together</strong></div>
+                        <div class="profile-avatar her-avatar"><span>S</span><strong>Her</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section id="gallery-section" class="section">
+                <div class="glass-card full-height">
+                    <h2>Our Memories 📸</h2>
+                    <div class="section-banner memory-banner">
+                        <span>✧</span>
+                        <p>Save little bright spots, react to favorites, and add a GIF for extra sparkle.</p>
+                    </div>
+                    <div class="gif-adder">
+                        <input type="text" id="memory-gif-input" placeholder="Paste a GIF or image URL...">
+                        <button id="add-memory-gif-btn" type="button">Add GIF</button>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-memory-id="memory-1"><img src="https://images.unsplash.com/photo-1518199266791-5375a8316597?q=80&w=400&auto=format&fit=crop" alt="Memory 1"><div class="reaction-bar"></div></div>
+                        <div class="gallery-item" data-memory-id="memory-2"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=400&auto=format&fit=crop" alt="Memory 2"><div class="reaction-bar"></div></div>
+                        <div class="gallery-item" data-memory-id="memory-3"><img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=400&auto=format&fit=crop" alt="Memory 3"><div class="reaction-bar"></div></div>
+                        <div class="gallery-item" data-memory-id="memory-4"><img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?q=80&w=400&auto=format&fit=crop" alt="Memory 4"><div class="reaction-bar"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule-section" class="section">
+                <div class="glass-card full-height">
+                    <h2>Our Schedule & Tasks 📅</h2>
+                    <div class="split-layout">
+                        <!-- His Side -->
+                        <div class="task-column his-column">
+                            <div class="task-column-header">
+                                <div class="profile-avatar mini his-avatar"><span>H</span></div>
+                                <h3>His Tasks</h3>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-label"><span id="his-progress-text">0% complete</span></div>
+                                <div class="progress-track"><div id="his-progress-bar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="task-input-area">
+                                <input type="text" id="his-new-task" placeholder="Task...">
+                                <input type="time" id="his-new-time">
+                                <button id="his-add-task-btn">Add</button>
+                            </div>
+                            <ul id="his-task-list" class="task-list">
+                                <!-- Tasks go here -->
+                            </ul>
+                        </div>
+                        <!-- Her Side -->
+                        <div class="task-column her-column">
+                            <div class="task-column-header">
+                                <div class="profile-avatar mini her-avatar"><span>S</span></div>
+                                <h3>Her Tasks</h3>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-label"><span id="her-progress-text">0% complete</span></div>
+                                <div class="progress-track"><div id="her-progress-bar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="task-input-area">
+                                <input type="text" id="her-new-task" placeholder="Task...">
+                                <input type="time" id="her-new-time">
+                                <button id="her-add-task-btn">Add</button>
+                            </div>
+                            <ul id="her-task-list" class="task-list">
+                                <!-- Tasks go here -->
+                            </ul>
+                        </div>
+                        <!-- Together Side -->
+                        <div class="task-column together-column">
+                            <div class="task-column-header">
+                                <div class="profile-avatar mini together-avatar"><span>∞</span></div>
+                                <h3>Together Tasks</h3>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-label"><span id="together-progress-text">0% complete</span></div>
+                                <div class="progress-track"><div id="together-progress-bar" class="progress-fill"></div></div>
+                            </div>
+                            <div class="task-input-area">
+                                <input type="text" id="together-new-task" placeholder="Task...">
+                                <input type="time" id="together-new-time">
+                                <button id="together-add-task-btn">Add</button>
+                            </div>
+                            <ul id="together-task-list" class="task-list">
+                                <!-- Tasks go here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section id="games-section" class="section">
+                <div class="glass-card full-height" style="text-align: center;">
+                    <h2>Play Together 🎮</h2>
+                    <p class="subtitle">Take a break and challenge each other!</p>
+                    
+                    <div class="tictactoe-wrapper">
+                        <div class="game-header">
+                            <h3>Tic-Tac-Toe</h3>
+                            <p class="instructions">His plays 💕. Her plays ✨. Take turns from separate devices.</p>
+                            <div id="game-status" class="status-badge">💕's Turn</div>
+                        </div>
+                        
+                        <div class="tictactoe-board" id="board">
+                            <div class="cell" data-index="0"></div>
+                            <div class="cell" data-index="1"></div>
+                            <div class="cell" data-index="2"></div>
+                            <div class="cell" data-index="3"></div>
+                            <div class="cell" data-index="4"></div>
+                            <div class="cell" data-index="5"></div>
+                            <div class="cell" data-index="6"></div>
+                            <div class="cell" data-index="7"></div>
+                            <div class="cell" data-index="8"></div>
+                        </div>
+                        
+                        <button id="reset-game-btn" class="pulse-btn">Restart Shared Game</button>
+                    </div>
+
+                    <div class="external-games-wrapper">
+                        <h3>More Online Multiplayer</h3>
+                        <div class="external-links">
+                            <a href="https://skribbl.io/" target="_blank" class="game-link">🎨 Skribbl.io</a>
+                            <a href="https://www.chess.com/" target="_blank" class="game-link">♟️ Chess.com</a>
+                        </div>
+                    </div>
+
+                    <div class="rps-wrapper">
+                        <h3>Rock Paper Scissors</h3>
+                        <p id="rps-status" class="instructions">Pick a move and see what love chooses back.</p>
+                        <div class="rps-buttons">
+                            <button class="rps-choice" data-choice="Rock" type="button">✊ Rock</button>
+                            <button class="rps-choice" data-choice="Paper" type="button">✋ Paper</button>
+                            <button class="rps-choice" data-choice="Scissors" type="button">✌️ Scissors</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section id="notes-section" class="section">
+                <div class="glass-card full-height">
+                    <h2>Love Letters 💌</h2>
+                    <div class="letter-envelope" aria-hidden="true">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-heart">♥</div>
+                    </div>
+                    <div class="sticker-picker" aria-label="Sticker picker">
+                        <button class="sticker-btn" data-sticker="💕" type="button">💕</button>
+                        <button class="sticker-btn" data-sticker="✨" type="button">✨</button>
+                        <button class="sticker-btn" data-sticker="🌙" type="button">🌙</button>
+                        <button class="sticker-btn" data-sticker="⭐" type="button">⭐</button>
+                    </div>
+                    <textarea id="note-input" placeholder="Write something sweet here..."></textarea>
+                    <input type="text" id="note-gif-input" placeholder="Optional GIF or image URL for this note...">
+                    <button id="save-note-btn">Save Note</button>
+                    <div class="saved-notes">
+                        <h3>Saved Notes</h3>
+                        <div id="notes-container"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="fab-menu">
+        <button id="fab-main" class="fab-main" type="button" title="Quick actions">＋</button>
+        <div class="fab-actions" aria-label="Quick actions">
+            <button data-target="schedule-section" type="button">Add Task</button>
+            <button data-target="gallery-section" type="button">Add GIF</button>
+            <button data-target="notes-section" type="button">Write Note</button>
+        </div>
+    </div>
+    <button id="scroll-top-btn" class="scroll-top-btn" type="button" title="Scroll to top">↑</button>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

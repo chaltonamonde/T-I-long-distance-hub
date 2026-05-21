@@ -1,0 +1,12 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Local dependency/build folders if this project grows later
+node_modules/
+dist/
+build/
+
+# Local-only environment files
+.env
+.env.*
